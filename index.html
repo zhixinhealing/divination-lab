@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>占卜實驗室｜Divination Lab</title>
+  <meta name="description" content="當占卜遇見 AI，讓靈感成為實用的工具。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7f2e9'/%3E%3Cpath d='M20 7a10 10 0 1 0 6 16A8 8 0 0 1 20 7z' fill='%238a9a7b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <span class="twinkle" style="top:8%;left:12%">✦</span>
+    <span class="twinkle" style="top:14%;left:84%;animation-delay:1.2s">✧</span>
+    <span class="twinkle" style="top:32%;left:6%;animation-delay:2.4s">·</span>
+    <span class="twinkle" style="top:26%;left:92%;animation-delay:.6s">·</span>
+    <span class="twinkle" style="top:4%;left:58%;animation-delay:1.8s">✧</span>
+  </div>
+
+  <header class="hero">
+    <div class="moon" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="54" class="orbit"/>
+        <circle cx="60" cy="60" r="40" class="orbit dashed"/>
+        <path d="M70 30a32 32 0 1 0 20 46a26 26 0 0 1-20-46z" class="crescent"/>
+        <circle cx="60" cy="6" r="3" class="dot"/>
+        <circle cx="114" cy="60" r="2" class="dot"/>
+      </svg>
+    </div>
+    <p class="eyebrow">Divination Lab</p>
+    <h1>占卜實驗室</h1>
+    <p class="tagline">當占卜遇見 AI，讓靈感成為實用的工具。</p>
+    <div class="divider" aria-hidden="true"><span></span>☾ ✦ ☽<span></span></div>
+  </header>
+
+  <main id="works"></main>
+
+  <footer>
+    <div class="divider" aria-hidden="true"><span></span>✧<span></span></div>
+    <p>這裡收藏了我運用 AI 輔助製作的占卜學習與實用工具。</p>
+    <p>希望這些作品能帶給你一些靈感，也期待你創造出真正適合自己的專屬工具。</p>
+    <p class="motto">分享靈感・自由探索・持續創造</p>
+  </footer>
+
+  <script src="works.js"></script>
+  <script>
+    const ICONS = {
+      tarot: '<rect x="13" y="7" width="22" height="34" rx="3"/><path d="M24 15l2 4.5 4.5.5-3.4 3 1 4.5-4.1-2.4-4.1 2.4 1-4.5-3.4-3 4.5-.5z"/><path d="M18 35h12"/>',
+      lenormand: '<rect x="8" y="11" width="18" height="28" rx="3" transform="rotate(-8 17 25)"/><rect x="21" y="9" width="18" height="28" rx="3" transform="rotate(8 30 23)"/><path d="M28 18c2 2 4 2 6 0M28 24c2 2 4 2 6 0"/>',
+      deity: '<path d="M24 8c4 6 4 10 0 14c-4-4-4-8 0-14z"/><path d="M24 22c-6-1-10 2-12 6c5 1 9 0 12-6zM24 22c6-1 10 2 12 6c-5 1-9 0-12-6z"/><path d="M12 34h24M15 39h18"/><circle cx="24" cy="5" r="1.2"/>',
+      redthread: '<path d="M14 10h20v8a10 10 0 0 1-20 0z"/><path d="M24 28c-3 4-8 4-8 8s5 4 8 0 8-4 8 0-5 4-8 0"/><path d="M19 14h10"/>',
+      casebook: '<path d="M10 9h20a4 4 0 0 1 4 4v26H14a4 4 0 0 1-4-4z"/><path d="M10 35a4 4 0 0 1 4-4h20"/><path d="M17 16h11M17 21h8"/><path d="M38 14l-1 2.2-2.2 1 2.2 1 1 2.2 1-2.2 2.2-1-2.2-1z"/>',
+      moon: '<path d="M30 9a15 15 0 1 0 9 24a12 12 0 0 1-9-24z"/>',
+      star: '<path d="M24 8l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/>',
+      crystal: '<circle cx="24" cy="22" r="12"/><path d="M14 38h20M17 34h14"/><path d="M19 18a6 6 0 0 1 5-4"/>'
+    };
+
+    const main = document.getElementById('works');
+    CATEGORIES.forEach(cat => {
+      const items = WORKS.filter(w => w.category === cat.name);
+      if (!items.length) return;
+      const sec = document.createElement('section');
+      sec.className = 'category';
+      sec.innerHTML = `
+        <div class="cat-head">
+          <span class="cat-mark">${cat.mark}</span>
+          <h2>${cat.name}</h2>
+          <span class="cat-en">${cat.en}</span>
+        </div>
+        <div class="grid">${items.map(w => `
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true">${ICONS[w.icon] || ICONS.star}</svg></div>
+            <h3>${w.title}</h3>
+            <p>${w.desc}</p>
+            ${w.url
+              ? `<a class="btn" href="${w.url}" target="_blank" rel="noopener">進入體驗<span aria-hidden="true">→</span></a>`
+              : `<span class="btn disabled">即將開放</span>`}
+          </article>`).join('')}
+        </div>`;
+      main.appendChild(sec);
+    });
+  </script>
+</body>
+</html>

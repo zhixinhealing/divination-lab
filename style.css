@@ -1,0 +1,176 @@
+:root {
+  --cream: #f7f2e9;
+  --cream-deep: #efe7d9;
+  --paper: #fffdf8;
+  --sage: #8a9a7b;
+  --sage-deep: #6c7d5e;
+  --sage-soft: #dfe5d6;
+  --wood: #a7825f;
+  --wood-soft: #e8dccb;
+  --ink: #4a443c;
+  --ink-soft: #857c70;
+  --serif: "Noto Serif TC", serif;
+  --sans: "Noto Sans TC", system-ui, sans-serif;
+  --latin: "Cormorant Garamond", serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  font-weight: 400;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 0%, rgba(138,154,123,.12), transparent 40%),
+    radial-gradient(circle at 90% 20%, rgba(167,130,95,.10), transparent 35%),
+    var(--cream);
+  line-height: 1.8;
+  letter-spacing: .03em;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 星點 ---------- */
+.sky { position: absolute; inset: 0 0 auto 0; height: 520px; pointer-events: none; overflow: hidden; }
+.twinkle {
+  position: absolute; color: var(--wood); opacity: .35; font-size: 14px;
+  animation: twinkle 4s ease-in-out infinite;
+}
+@keyframes twinkle { 50% { opacity: .8; transform: scale(1.15); } }
+
+/* ---------- 首屏 ---------- */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 88px 24px 40px;
+}
+.moon { width: 108px; margin: 0 auto 24px; }
+.moon svg { width: 100%; overflow: visible; }
+.moon .orbit { fill: none; stroke: var(--wood); stroke-width: .8; opacity: .45; }
+.moon .orbit.dashed { stroke-dasharray: 2 5; stroke: var(--sage); opacity: .7; }
+.moon .crescent { fill: var(--sage); opacity: .85; }
+.moon .dot { fill: var(--wood); }
+.moon svg { animation: drift 40s linear infinite; }
+@keyframes drift { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .moon svg, .twinkle { animation: none; } }
+
+.eyebrow {
+  font-family: var(--latin);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--wood);
+  letter-spacing: .2em;
+}
+h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 6vw, 3rem);
+  letter-spacing: .28em;
+  margin: 4px 0 14px;
+  padding-left: .28em; /* 抵銷字距讓視覺置中 */
+}
+.tagline { color: var(--ink-soft); font-size: clamp(.95rem, 2.5vw, 1.05rem); }
+
+.divider {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  color: var(--wood); font-size: .8rem; letter-spacing: .4em;
+  margin-top: 32px;
+}
+.divider span { width: 56px; height: 1px; background: linear-gradient(90deg, transparent, var(--wood)); }
+.divider span:last-child { transform: scaleX(-1); }
+
+/* ---------- 作品區 ---------- */
+main { max-width: 1040px; margin: 0 auto; padding: 16px 24px 40px; }
+
+.category { margin-top: 56px; }
+.cat-head {
+  display: flex; align-items: baseline; gap: 12px;
+  padding-bottom: 14px; margin-bottom: 24px;
+  border-bottom: 1px solid var(--wood-soft);
+}
+.cat-mark { color: var(--sage); font-size: 1.1rem; }
+.cat-head h2 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; letter-spacing: .15em; }
+.cat-en { margin-left: auto; font-family: var(--latin); font-style: italic; color: var(--ink-soft); font-size: 1rem; letter-spacing: .08em; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  position: relative;
+  display: flex; flex-direction: column; align-items: flex-start;
+  background: var(--paper);
+  border: 1px solid var(--wood-soft);
+  border-radius: 22px;
+  padding: 30px 28px 26px;
+  box-shadow: 0 1px 2px rgba(74,68,60,.04), 0 8px 24px -12px rgba(74,68,60,.12);
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  overflow: hidden;
+}
+.card::after { /* 角落淡淡的星 */
+  content: "✧"; position: absolute; top: 18px; right: 22px;
+  color: var(--wood-soft); font-size: 1.1rem; transition: color .35s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--sage-soft);
+  box-shadow: 0 1px 2px rgba(74,68,60,.04), 0 18px 36px -16px rgba(108,125,94,.35);
+}
+.card:hover::after { color: var(--sage); }
+
+.icon {
+  width: 60px; height: 60px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--sage-soft);
+  margin-bottom: 20px;
+}
+.icon svg {
+  width: 32px; height: 32px;
+  fill: none; stroke: var(--sage-deep); stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+.card h3 { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; letter-spacing: .1em; margin-bottom: 8px; }
+.card p { color: var(--ink-soft); font-size: .93rem; flex: 1; margin-bottom: 24px; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: var(--sage);
+  color: #fff;
+  font-size: .9rem;
+  letter-spacing: .12em;
+  text-decoration: none;
+  transition: background .25s ease, gap .25s ease;
+}
+.btn:hover { background: var(--sage-deep); gap: 12px; }
+.btn:focus-visible { outline: 2px solid var(--wood); outline-offset: 3px; }
+.btn.disabled { background: var(--cream-deep); color: var(--ink-soft); cursor: default; }
+
+/* ---------- 頁尾 ---------- */
+footer {
+  text-align: center;
+  padding: 40px 24px 64px;
+  color: var(--ink-soft);
+  font-size: .92rem;
+}
+footer .divider { margin: 0 0 28px; }
+footer p + p { margin-top: 4px; }
+footer .motto {
+  margin-top: 22px;
+  font-family: var(--serif);
+  color: var(--wood);
+  letter-spacing: .3em;
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 600px) {
+  .hero { padding-top: 64px; }
+  .category { margin-top: 44px; }
+  .grid { grid-template-columns: 1fr; gap: 18px; }
+  .card { padding: 26px 24px 22px; }
+  footer p { font-size: .88rem; }
+}
