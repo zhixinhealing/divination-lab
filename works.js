@@ -19,7 +19,7 @@ window.WORKS = [
     icon: "tarot",
     title: "塔羅牌義手冊",
     desc: "78 張偉特塔羅的正逆位牌義與解牌筆記，另有牌陣、每日抽牌日記與復盤紀錄。",
-    url: "https://zhixinhealing.github.io/tarot/"
+    url: "https://zhixinhealing.github.io/tarot-handbook-friend/"
   },
   {
     category: "西方占卜",
@@ -47,6 +47,6 @@ window.WORKS = [
     icon: "casebook",
     title: "朋友版占卜個案簿",
     desc: "記錄每一次占卜的問題、牌面與心得，累積屬於自己的解讀經驗。",
-    url: "https://zhixinhealing.github.io/case-book/"
+    url: "https://zhixinhealing.github.io/case-book-friend/"
   }
 ];
